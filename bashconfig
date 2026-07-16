@@ -74,6 +74,8 @@ export PATH="$PATH:/opt/nvim-linux64/bin"
 export PATH="$PATH:/home/linuxbrew/.linuxbrew/Cellar/lua-language-server/3.9.3/bin"
 # go path
 export PATH="$PATH:$HOME/go/bin"
+# rust path
+export PATH="$PATH:$HOME/.cargo/bin"
 
 CDPATH=".:$MY_GITHUB:$PROCESSTECH:$ADVALANGE:$MY_GITLAB:$RTSOFT"
 export CDPATH

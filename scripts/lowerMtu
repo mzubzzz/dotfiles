@@ -1,1 +1,2 @@
 sudo ip link set dev amn0 mtu 1280
+sudo ip link set dev tun2 mtu 1280

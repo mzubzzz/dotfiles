@@ -20,9 +20,19 @@ return require('packer').startup(function(use)
   -- treesitter
   use {
     'nvim-treesitter/nvim-treesitter',
-    run = function()
-      local ts_update = require('nvim-treesitter.install').update({ with_sync = true })
-      ts_update()
+    branch = 'main',   -- Force the branch switch
+    run = ':TSUpdate', -- Let Neovim handle the updates
+    config = function()
+      -- The new branch uses the root module name directly
+      require('nvim-treesitter').setup()
+
+      -- The main branch no longer auto-starts highlighting. 
+      -- We add this lightweight autocmd to activate it safely.
+      vim.api.nvim_create_autocmd('FileType', {
+        callback = function()
+          pcall(vim.treesitter.start)
+        end,
+      })
     end,
   }
 

@@ -113,12 +113,17 @@ _G.packer_plugins = {
     url = "https://github.com/mfussenegger/nvim-jdtls"
   },
   ["nvim-treesitter"] = {
+    config = { "\27LJ\2\n:\0\0\3\0\4\0\0066\0\0\0006\2\1\0009\2\2\0029\2\3\2B\0\2\1K\0\1\0\nstart\15treesitter\bvim\npcall�\1\1\0\5\0\n\0\0146\0\0\0'\2\1\0B\0\2\0029\0\2\0B\0\1\0016\0\3\0009\0\4\0009\0\5\0'\2\6\0005\3\b\0003\4\a\0=\4\t\3B\0\3\1K\0\1\0\rcallback\1\0\1\rcallback\0\0\rFileType\24nvim_create_autocmd\bapi\bvim\nsetup\20nvim-treesitter\frequire\0" },
     loaded = true,
     path = "/home/mzubzzz/.local/share/nvim/site/pack/packer/start/nvim-treesitter",
     url = "https://github.com/nvim-treesitter/nvim-treesitter"
   },
   ["oil-lsp-diagnostics.nvim"] = {
+<<<<<<< HEAD
     config = { "\27LJ\2\n�\2\0\0\4\0\b\0\v6\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\3\0005\3\4\0=\3\5\0025\3\6\0=\3\a\2B\0\2\1K\0\1\0\23diagnostic_symbols\1\0\4\tinfo\b\nerror\b\twarn\b\thint\t󰌶\22diagnostic_colors\1\0\4\tinfo\19DiagnosticInfo\nerror\20DiagnosticError\twarn\19DiagnosticWarn\thint\19DiagnosticHint\1\0\4\ncount\2\22diagnostic_colors\0\16parent_dirs\2\23diagnostic_symbols\0\nsetup\24oil-lsp-diagnostics\frequire\0" },
+=======
+    config = { "\27LJ\2\n�\2\0\0\4\0\b\0\v6\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\3\0005\3\4\0=\3\5\0025\3\6\0=\3\a\2B\0\2\1K\0\1\0\23diagnostic_symbols\1\0\4\tinfo\b\twarn\b\nerror\b\thint\t󰌶\22diagnostic_colors\1\0\4\tinfo\19DiagnosticInfo\twarn\19DiagnosticWarn\nerror\20DiagnosticError\thint\19DiagnosticHint\1\0\4\23diagnostic_symbols\0\22diagnostic_colors\0\ncount\2\16parent_dirs\2\nsetup\24oil-lsp-diagnostics\frequire\0" },
+>>>>>>> ceb5c97 (Update)
     loaded = true,
     path = "/home/mzubzzz/.local/share/nvim/site/pack/packer/start/oil-lsp-diagnostics.nvim",
     url = "https://github.com/JezerM/oil-lsp-diagnostics.nvim"
@@ -172,6 +177,7 @@ time([[Defining packer_plugins]], false)
 time([[Config for nvim-asciidoc-preview]], true)
 try_loadstring("\27LJ\2\nB\0\0\3\0\3\0\a6\0\0\0'\2\1\0B\0\2\0029\0\2\0004\2\0\0B\0\2\1K\0\1\0\nsetup\21asciidoc-preview\frequire\0", "config", "nvim-asciidoc-preview")
 time([[Config for nvim-asciidoc-preview]], false)
+<<<<<<< HEAD
 -- Config for: mini.nvim
 time([[Config for mini.nvim]], true)
 try_loadstring("\27LJ\2\nn\0\0\4\0\5\0\f6\0\0\0'\2\1\0B\0\2\0029\1\2\0005\3\3\0B\1\2\0016\1\0\0'\3\4\0B\1\2\0029\1\2\1B\1\1\1K\0\1\0\15mini.icons\1\0\1\14use_icons\2\nsetup\20mini.statusline\frequire\0", "config", "mini.nvim")
@@ -179,19 +185,42 @@ time([[Config for mini.nvim]], false)
 -- Config for: oil-lsp-diagnostics.nvim
 time([[Config for oil-lsp-diagnostics.nvim]], true)
 try_loadstring("\27LJ\2\n�\2\0\0\4\0\b\0\v6\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\3\0005\3\4\0=\3\5\0025\3\6\0=\3\a\2B\0\2\1K\0\1\0\23diagnostic_symbols\1\0\4\tinfo\b\nerror\b\twarn\b\thint\t󰌶\22diagnostic_colors\1\0\4\tinfo\19DiagnosticInfo\nerror\20DiagnosticError\twarn\19DiagnosticWarn\thint\19DiagnosticHint\1\0\4\ncount\2\22diagnostic_colors\0\16parent_dirs\2\23diagnostic_symbols\0\nsetup\24oil-lsp-diagnostics\frequire\0", "config", "oil-lsp-diagnostics.nvim")
+=======
+-- Config for: oil-lsp-diagnostics.nvim
+time([[Config for oil-lsp-diagnostics.nvim]], true)
+try_loadstring("\27LJ\2\n�\2\0\0\4\0\b\0\v6\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\3\0005\3\4\0=\3\5\0025\3\6\0=\3\a\2B\0\2\1K\0\1\0\23diagnostic_symbols\1\0\4\tinfo\b\twarn\b\nerror\b\thint\t󰌶\22diagnostic_colors\1\0\4\tinfo\19DiagnosticInfo\twarn\19DiagnosticWarn\nerror\20DiagnosticError\thint\19DiagnosticHint\1\0\4\23diagnostic_symbols\0\22diagnostic_colors\0\ncount\2\16parent_dirs\2\nsetup\24oil-lsp-diagnostics\frequire\0", "config", "oil-lsp-diagnostics.nvim")
+>>>>>>> ceb5c97 (Update)
 time([[Config for oil-lsp-diagnostics.nvim]], false)
 -- Config for: oil.nvim
 time([[Config for oil.nvim]], true)
 try_loadstring("\27LJ\2\n1\0\0\3\0\3\0\0066\0\0\0'\2\1\0B\0\2\0029\0\2\0B\0\1\1K\0\1\0\nsetup\boil\frequire\0", "config", "oil.nvim")
 time([[Config for oil.nvim]], false)
+<<<<<<< HEAD
 -- Config for: Comment.nvim
 time([[Config for Comment.nvim]], true)
 try_loadstring("\27LJ\2\n5\0\0\3\0\3\0\0066\0\0\0'\2\1\0B\0\2\0029\0\2\0B\0\1\1K\0\1\0\nsetup\fComment\frequire\0", "config", "Comment.nvim")
 time([[Config for Comment.nvim]], false)
+=======
+-- Config for: nvim-treesitter
+time([[Config for nvim-treesitter]], true)
+try_loadstring("\27LJ\2\n:\0\0\3\0\4\0\0066\0\0\0006\2\1\0009\2\2\0029\2\3\2B\0\2\1K\0\1\0\nstart\15treesitter\bvim\npcall�\1\1\0\5\0\n\0\0146\0\0\0'\2\1\0B\0\2\0029\0\2\0B\0\1\0016\0\3\0009\0\4\0009\0\5\0'\2\6\0005\3\b\0003\4\a\0=\4\t\3B\0\3\1K\0\1\0\rcallback\1\0\1\rcallback\0\0\rFileType\24nvim_create_autocmd\bapi\bvim\nsetup\20nvim-treesitter\frequire\0", "config", "nvim-treesitter")
+time([[Config for nvim-treesitter]], false)
+>>>>>>> ceb5c97 (Update)
 -- Config for: tokyonight.nvim
 time([[Config for tokyonight.nvim]], true)
 try_loadstring("\27LJ\2\n:\0\0\3\0\3\0\0056\0\0\0009\0\1\0'\2\2\0B\0\2\1K\0\1\0\27colorscheme tokyonight\bcmd\bvim\0", "config", "tokyonight.nvim")
 time([[Config for tokyonight.nvim]], false)
+<<<<<<< HEAD
+=======
+-- Config for: mini.nvim
+time([[Config for mini.nvim]], true)
+try_loadstring("\27LJ\2\nn\0\0\4\0\5\0\f6\0\0\0'\2\1\0B\0\2\0029\1\2\0005\3\3\0B\1\2\0016\1\0\0'\3\4\0B\1\2\0029\1\2\1B\1\1\1K\0\1\0\15mini.icons\1\0\1\14use_icons\2\nsetup\20mini.statusline\frequire\0", "config", "mini.nvim")
+time([[Config for mini.nvim]], false)
+-- Config for: Comment.nvim
+time([[Config for Comment.nvim]], true)
+try_loadstring("\27LJ\2\n5\0\0\3\0\3\0\0066\0\0\0'\2\1\0B\0\2\0029\0\2\0B\0\1\1K\0\1\0\nsetup\fComment\frequire\0", "config", "Comment.nvim")
+time([[Config for Comment.nvim]], false)
+>>>>>>> ceb5c97 (Update)
 
 _G._packer.inside_compile = false
 if _G._packer.needs_bufread == true then
