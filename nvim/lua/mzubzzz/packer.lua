@@ -20,20 +20,33 @@ return require('packer').startup(function(use)
   -- treesitter
   use {
     'nvim-treesitter/nvim-treesitter',
-    branch = 'main',   -- Force the branch switch
-    run = ':TSUpdate', -- Let Neovim handle the updates
+    run = ':TSUpdate',
     config = function()
-      -- The new branch uses the root module name directly
-      require('nvim-treesitter').setup()
-
-      -- The main branch no longer auto-starts highlighting. 
-      -- We add this lightweight autocmd to activate it safely.
-      vim.api.nvim_create_autocmd('FileType', {
-        callback = function()
-          pcall(vim.treesitter.start)
-        end,
+      require('nvim-treesitter.configs').setup({
+        -- A list of parser names, or "all"
+        ensure_installed = {
+            "lua", "vim", "vimdoc", "query", "c", "python",
+            "go",
+            "vue",
+            "javascript",
+            "typescript",
+            "tsx",
+            "markdown",
+            "markdown_inline"
+        },
+        modules = {},
+        ignore_install = {},
+        -- Install parsers synchronously (only applied to `ensure_installed`)
+        sync_install = false,
+        -- Automatically install missing parsers when entering buffer
+        auto_install = true,
+        highlight = {
+          enable = true,
+          -- Optional: disable slow syntax highlighting for large files
+          additional_vim_regex_highlighting = false,
+        },
       })
-    end,
+    end
   }
 
   -- git
