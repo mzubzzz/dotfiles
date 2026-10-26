@@ -1,10 +1,11 @@
 #!/bin/bash
 
 tmux rename-window server && \
-tmux new-window -c $PROCESSTECH/runawfe-professional-server/wfe-spa -n newWeb && \
+tmux new-window -c $PROCESSTECH/runawfe-professional-server/wfe-spa -n spa && \
 tmux new-window -c $PROCESSTECH/runawfe-professional-server/wfe-spa/src -n front && \
 tmux new-window -c $HOME -n db && \
 tmux new-window -c $PROCESSTECH/runawfe-professional-server -n gitServ && \
 tmux new-window -c $MY_GITLAB/processtechTasks -n tasks && \
 tmux new-window -c $MY_GITHUB/dotfiles -n dot && \
+tmux new-window -c $PROCESSTECH/runawfe-professional-server/wfe-spa -n kilo && \
 tmux select-window -t1

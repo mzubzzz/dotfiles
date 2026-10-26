@@ -1,6 +1,6 @@
 #!/bin/bash
 
-figlet "STARTING 4DIAC" && \
+figlet "STARTING FLOGIC" && \
 
-$RTSOFT/4diac-ide/plugins/org.eclipse.fordiac.ide.product/target/products/org.eclipse.fordiac.ide.product/linux/gtk/x86_64/flogic-ide/flogic-ide -consoleLog
+GDK_CORE_DEVICE_EVENTS=1 GDK_BACKEND=x11 $RTSOFT/4diac-ide/plugins/org.eclipse.fordiac.ide.product/target/products/org.eclipse.fordiac.ide.product/linux/gtk/x86_64/flogic-ide/flogic-ide -consoleLog
 

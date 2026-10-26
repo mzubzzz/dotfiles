@@ -7,4 +7,5 @@ tmux new-window -c $PROCESSTECH/runawfe-professional-server -n gitServ && \
 tmux new-window -c $PROCESSTECH/runawfe-professional-devstudio -n gitDS && \
 tmux new-window -c $MY_GITLAB/processtechTasks -n tasks && \
 tmux new-window -c $MY_GITHUB/dotfiles -n dot && \
+tmux new-window -c $PROCESSTECH/runawfe-professional-devstudio -n kilo && \
 tmux select-window -t1
