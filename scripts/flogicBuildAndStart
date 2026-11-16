@@ -6,7 +6,9 @@ echo $JAVA_HOME
 cd $RTSOFT/4diac-ide && \
 # /opt/apache-maven-3.9.9/bin/mvn clean package && \
 /opt/apache-maven-3.9.9/bin/mvn clean verify -Dcheckstyle.skip -Dmaven.test.skip=true && \
-# /opt/apache-maven-3.9.9/bin/mvn clean verify -Dcheckstyle.skip
+# /opt/apache-maven-3.9.9/bin/mvn clean verify -Dcheckstyle.skip && \
+# /opt/apache-maven-3.9.9/bin/mvn clean integration-test -Dcheckstyle.skip -Dtycho.http.transport.timeout=120000 -T 1C -B -ntp
+
 
 figlet "STARTING FLOGIC" && \
 
