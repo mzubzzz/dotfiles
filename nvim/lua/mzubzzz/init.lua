@@ -1,6 +1,6 @@
 require("mzubzzz.remap")
 require("mzubzzz.set")
-require("mzubzzz.packer")
+require("mzubzzz.plugins")
 
 -- GO
 vim.lsp.config('gopls', {
@@ -85,7 +85,10 @@ local vue_plugin = {
   languages = { 'vue' },
   configNamespace = 'typescript',
 }
+local root_dir = vim.fn.getcwd()
+
 local vtsls_config = {
+  cmd = { 'vtsls', '--stdio' },
   settings = {
     vtsls = {
       tsserver = {
@@ -96,9 +99,11 @@ local vtsls_config = {
     },
   },
   filetypes = tsserver_filetypes,
+  root_dir = root_dir,
 }
 local vue_ls_config = {}
 vim.lsp.config('ts_ls', {
+  cmd = { 'typescript-language-server', '--stdio' },
   init_options = {
     plugins = {
       {
@@ -115,11 +120,12 @@ vim.lsp.config('ts_ls', {
     "typescriptreact",
     "javascriptreact",
     "vue",
-  }
+  },
+  root_dir = root_dir,
 })
 vim.lsp.config('vtsls', vtsls_config)
 vim.lsp.config('vue_ls', vue_ls_config)
-vim.lsp.enable({'vtsls', 'vue_ls'}) -- If using `ts_ls` replace `vtsls` to `ts_ls`
+vim.lsp.enable({'vtsls', 'vue_ls', 'ts_ls'}) -- If using `ts_ls` replace `vtsls` to `ts_ls`
 
 -- Errors inline
 vim.diagnostic.config({
