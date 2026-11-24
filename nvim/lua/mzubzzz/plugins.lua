@@ -19,6 +19,19 @@ local plugins = {
 
 vim.pack.add(plugins, { load = true })
 
+-- markdown-preview.nvim needs its app built (packer's `run` hook isn't replicated
+-- by vim.pack). Run :MkdpInstall once in ~/.local/share/nvim/site/pack/core/opt/markdown-preview.nvim/app
+vim.api.nvim_create_user_command('MkdpInstall', function()
+  local mkdp_app = vim.fn.stdpath('data') .. '/site/pack/core/opt/markdown-preview.nvim/app'
+  vim.system({ 'npm', 'install' }, { cwd = mkdp_app }, function(res)
+    if res.code == 0 then
+      vim.notify('markdown-preview: npm install complete', vim.log.levels.INFO)
+    else
+      vim.notify('markdown-preview: npm install failed (code ' .. res.code .. ')', vim.log.levels.ERROR)
+    end
+  end)
+end, { desc = 'Install markdown-preview app dependencies' })
+
 vim.cmd('colorscheme tokyonight')
 
 require('nvim-treesitter.config').setup({
