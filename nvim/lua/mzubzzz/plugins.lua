@@ -3,10 +3,11 @@ local plugins = {
   { src = 'https://github.com/nvim-lua/plenary.nvim' },
   { src = 'https://github.com/folke/tokyonight.nvim' },
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter' },
+  { src = 'https://github.com/neovim/nvim-lspconfig' },
   { src = 'https://github.com/tpope/vim-fugitive' },
   { src = 'https://github.com/mbbill/undotree' },
   { src = 'https://github.com/numToStr/Comment.nvim' },
-  { src = 'https://github.com/norcalli/nvim-colorizer.lua' },
+  { src = 'https://github.com/catgoose/nvim-colorizer.lua' },
   { src = 'https://github.com/iamcco/markdown-preview.nvim' },
   { src = 'https://github.com/tigion/nvim-asciidoc-preview' },
   { src = 'https://github.com/stevearc/oil.nvim' },
@@ -49,6 +50,16 @@ require('nvim-treesitter.config').setup({
     additional_vim_regex_highlighting = false,
   },
 })
+
+local comment_ft = require('Comment.ft')
+local comment_ft_calculate = comment_ft.calculate
+comment_ft.calculate = function(ctx)
+  local ok, parser = pcall(vim.treesitter.get_parser, vim.api.nvim_get_current_buf())
+  if not ok or not parser then
+    return comment_ft.get(vim.bo.filetype, ctx.ctype)
+  end
+  return comment_ft_calculate(ctx)
+end
 
 require('Comment').setup()
 require('colorizer').setup()

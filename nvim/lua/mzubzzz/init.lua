@@ -7,7 +7,7 @@ vim.lsp.config('gopls', {
   cmd = { 'gopls' },
   filetypes = { 'go', 'gomod', 'gowork', 'gotmpl' },
   -- This tells Neovim how to find the project root directory
-  root_pattern = { 'go.work', 'go.mod', '.git' },
+  root_markers = { 'go.work', 'go.mod', '.git' },
   settings = {
     gopls = {
       analyses = {
@@ -77,18 +77,23 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   vim.lsp.enable('jdtls')
 
 -- JS,TS, VUE, REACT
-local vue_language_server_path = '/usr/local/lib/node_modules/@vue/language-server'
-local tsserver_filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' }
 local vue_plugin = {
   name = '@vue/typescript-plugin',
-  location = vue_language_server_path,
+  location = '/usr/local/lib/node_modules/@vue/language-server',
   languages = { 'vue' },
   configNamespace = 'typescript',
 }
-local root_dir = vim.fn.getcwd()
 
-local vtsls_config = {
-  cmd = { 'vtsls', '--stdio' },
+vim.lsp.config('vtsls', {
+  filetypes = {
+    'javascript',
+    'javascriptreact',
+    'javascript.jsx',
+    'typescript',
+    'typescriptreact',
+    'typescript.tsx',
+    'vue',
+  },
   settings = {
     vtsls = {
       tsserver = {
@@ -98,34 +103,9 @@ local vtsls_config = {
       },
     },
   },
-  filetypes = tsserver_filetypes,
-  root_dir = root_dir,
-}
-local vue_ls_config = {}
-vim.lsp.config('ts_ls', {
-  cmd = { 'typescript-language-server', '--stdio' },
-  init_options = {
-    plugins = {
-      {
-        name = "@vue/typescript-plugin",
-        location = "/usr/local/lib/node_modules/@vue/language-server",
-        languages = {"javascript", "typescript", "vue", "typescriptreact",  "javascriptreact"},
-        configNamespace = "typescript",
-      },
-    },
-  },
-  filetypes = {
-    "javascript",
-    "typescript",
-    "typescriptreact",
-    "javascriptreact",
-    "vue",
-  },
-  root_dir = root_dir,
 })
-vim.lsp.config('vtsls', vtsls_config)
-vim.lsp.config('vue_ls', vue_ls_config)
-vim.lsp.enable({'vtsls', 'vue_ls', 'ts_ls'}) -- If using `ts_ls` replace `vtsls` to `ts_ls`
+vim.lsp.config('vue_ls', {})
+vim.lsp.enable({ 'vtsls', 'vue_ls' })
 
 -- Errors inline
 vim.diagnostic.config({
