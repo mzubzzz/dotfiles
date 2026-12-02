@@ -73,7 +73,25 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 })
 
 -- JAVA
-  vim.lsp.config('jdtls', { cmd = { 'jdtls' } })
+  vim.lsp.config('jdtls', {
+    cmd = {
+      'jdtls',
+      '--jvm-arg=-Djava.import.generatesMetadataFilesAtProjectRoot=false',
+      '--jvm-arg=-Djava.compile.nullAnalysis.mode=automatic',
+    },
+    settings = {
+      java = {
+        compile = {
+          nullAnalysis = {
+            mode = 'automatic',
+            nonnull = 'org.eclipse.jdt.annotation.NonNull',
+            nullable = 'org.eclipse.jdt.annotation.Nullable',
+            nonnullbydefault = 'org.eclipse.jdt.annotation.NonNullByDefault',
+          },
+        },
+      },
+    },
+  })
   vim.lsp.enable('jdtls')
 
 -- JS,TS, VUE, REACT
